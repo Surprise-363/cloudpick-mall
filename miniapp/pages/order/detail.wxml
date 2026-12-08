@@ -1,0 +1,91 @@
+<view class="detail" wx:if="{{order}}">
+  <view class="status-hero {{statusCls}}">
+    <view class="status-title">{{statusText}}</view>
+    <view class="status-desc">{{statusDesc}}</view>
+  </view>
+
+  <view class="tracking card" wx:if="{{order.trackingNo}}">
+    <view class="track-title">物流信息</view>
+    <view class="track-line">
+      <text>{{order.trackingCompany}}</text>
+      <text class="track-no">{{order.trackingNo}}</text>
+    </view>
+  </view>
+
+  <view class="address card {{order.trackingNo ? '' : 'overlap'}}">
+    <view class="addr-icon"><image src="/assets/icons/ico-pin.png"></image></view>
+    <view class="addr-body">
+      <view class="addr-line">
+        <text class="addr-name">{{order.receiver}}</text>
+        <text class="addr-phone">{{order.phone}}</text>
+      </view>
+      <view class="addr-detail">{{order.address}}</view>
+    </view>
+  </view>
+
+  <view class="items card">
+    <view class="shop-row">
+      <text class="shop-name">云选自营</text>
+      <text class="shop-tag">官方直营</text>
+    </view>
+    <view class="oi" wx:for="{{items}}" wx:key="id">
+      <image class="oi-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="oi-info">
+        <view class="oi-name">{{item.productName}}</view>
+        <view class="oi-sku">{{item.skuName}}</view>
+      </view>
+      <view class="oi-right">
+        <view class="price"><text class="rmb">¥</text>{{item.priceText}}</view>
+        <text class="oi-qty">x{{item.quantity}}</text>
+      </view>
+    </view>
+    <view class="amount-row">
+      <text>商品金额</text>
+      <text>¥{{goodsTotalText}}</text>
+    </view>
+    <view class="amount-row">
+      <text>运费</text>
+      <text class="{{freightFree ? 'free' : ''}}">{{freightFree ? '免运费' : '¥' + freightText}}</text>
+    </view>
+    <view class="amount-row total">
+      <text>实付金额</text>
+      <view class="price"><text class="rmb">¥</text>{{payText}}</view>
+    </view>
+  </view>
+
+  <view class="info card">
+    <view class="info-row">
+      <text class="info-label">订单编号</text>
+      <text class="info-value">{{order.orderNo}}</text>
+      <text class="copy" bindtap="copyOrderNo">复制</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">下单时间</text>
+      <text class="info-value">{{order.createdText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.payTimeText}}">
+      <text class="info-label">支付时间</text>
+      <text class="info-value">{{order.payTimeText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.shipTimeText}}">
+      <text class="info-label">发货时间</text>
+      <text class="info-value">{{order.shipTimeText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.finishTimeText}}">
+      <text class="info-label">完成时间</text>
+      <text class="info-value">{{order.finishTimeText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.remark}}">
+      <text class="info-label">订单备注</text>
+      <text class="info-value">{{order.remark}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+
+  <view class="actions" wx:if="{{canPay || canCancel || canConfirm}}">
+    <view class="act ghost" wx:if="{{canCancel}}" bindtap="cancel">取消订单</view>
+    <view class="act primary" wx:if="{{canPay}}" bindtap="pay">立即支付</view>
+    <view class="act primary" wx:if="{{canConfirm}}" bindtap="confirm">确认收货</view>
+  </view>
+</view>

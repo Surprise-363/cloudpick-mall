@@ -1,0 +1,96 @@
+<view class="detail" wx:if="{{product}}">
+  <view class="gallery-wrap">
+    <swiper class="gallery" circular bindchange="swiperChange">
+      <swiper-item wx:for="{{images}}" wx:key="*this">
+        <image class="gallery-img" src="{{item}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+    <view class="gallery-count">{{current + 1}} / {{images.length}}</view>
+  </view>
+
+  <view class="main card">
+    <view class="price-row">
+      <view class="price big"><text class="rmb">¥</text>{{product.priceText}}</view>
+      <text class="orig" wx:if="{{product.originalPrice}}">¥{{product.originalPrice}}</text>
+      <text class="sold">已售 {{product.salesText}}</text>
+    </view>
+    <view class="name">{{product.name}}</view>
+    <view class="sub">{{product.subtitle}}</view>
+    <view class="service-row">
+      <text class="service-item">正品保障</text>
+      <text class="service-item">七天无理由</text>
+      <text class="service-item">极速退款</text>
+    </view>
+  </view>
+
+  <view class="cell card" bindtap="openSku">
+    <text class="cell-label">选择规格</text>
+    <view class="cell-value">
+      <text>{{selectedSku ? selectedSku.name : '请选择'}}</text>
+      <text class="cell-stock" wx:if="{{selectedSku}}">库存 {{selectedSku.stock}}</text>
+    </view>
+    <image class="cell-arrow" src="/assets/icons/ico-arrow.png"></image>
+  </view>
+
+  <view class="detail-card card">
+    <view class="detail-title">商品详情</view>
+    <rich-text class="detail-rich" nodes="{{product.detail}}"></rich-text>
+  </view>
+
+  <view class="bottom-space"></view>
+
+  <view class="action-bar">
+    <view class="action-ico" bindtap="service">
+      <image src="/assets/icons/ico-headset.png"></image>
+      <text>客服</text>
+    </view>
+    <view class="action-ico" bindtap="goCart">
+      <view class="ico-wrap">
+        <image src="/assets/icons/tab-cart.png"></image>
+        <text class="ico-badge" wx:if="{{cartCount}}">{{cartCount > 99 ? '99+' : cartCount}}</text>
+      </view>
+      <text>购物车</text>
+    </view>
+    <view class="action-btns">
+      <view class="btn ghost" bindtap="addCart">加入购物车</view>
+      <view class="btn primary" bindtap="buyNow">立即购买</view>
+    </view>
+  </view>
+
+  <view class="mask {{showSku ? 'show' : ''}}" bindtap="closeSku"></view>
+  <view class="sku-sheet {{showSku ? 'show' : ''}}">
+    <view class="sheet-head">
+      <image class="sheet-img" src="{{product.img}}" mode="aspectFill"></image>
+      <view class="sheet-info">
+        <view class="price sheet-price"><text class="rmb">¥</text>{{selectedSku ? selectedSku.priceText : product.priceText}}</view>
+        <view class="sheet-stock">库存 {{selectedSku ? selectedSku.stock : 0}} 件</view>
+        <view class="sheet-selected">已选：{{selectedSku ? selectedSku.name : '请选择规格'}}</view>
+      </view>
+      <text class="sheet-close" catchtap="closeSku">×</text>
+    </view>
+
+    <view class="sheet-label">规格</view>
+    <view class="sku-list">
+      <view
+        class="sku-chip {{selectedSku && selectedSku.id === item.id ? 'on' : ''}} {{item.soldOut ? 'sold-out' : ''}}"
+        wx:for="{{skus}}"
+        wx:key="id"
+        bindtap="chooseSku"
+        data-index="{{index}}"
+      >{{item.name}}</view>
+    </view>
+
+    <view class="sheet-label">数量</view>
+    <view class="qty-row">
+      <view class="stepper">
+        <view class="step-btn" bindtap="decQty">−</view>
+        <view class="step-num">{{qty}}</view>
+        <view class="step-btn" bindtap="incQty">+</view>
+      </view>
+      <text class="qty-tip">每单限购 99 件</text>
+    </view>
+
+    <view class="sheet-confirm" bindtap="addCart">加入购物车</view>
+    <view class="safe-bottom"></view>
+  </view>
+</view>

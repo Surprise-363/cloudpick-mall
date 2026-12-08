@@ -1,0 +1,71 @@
+<view class="confirm">
+  <view class="address card" bindtap="chooseAddress">
+    <view class="addr-icon"><image src="/assets/icons/ico-pin.png"></image></view>
+    <view class="addr-body" wx:if="{{address}}">
+      <view class="addr-line">
+        <text class="addr-name">{{address.receiver}}</text>
+        <text class="addr-phone">{{address.phone}}</text>
+        <text class="addr-default" wx:if="{{address.isDefault}}">默认</text>
+      </view>
+      <view class="addr-detail">{{address.province}}{{address.city}}{{address.district}}{{address.detail}}</view>
+    </view>
+    <view class="addr-body" wx:else>
+      <view class="addr-empty">请选择收货地址</view>
+      <view class="addr-tip">还没有地址？点击去新增一个</view>
+    </view>
+    <image class="addr-arrow" src="/assets/icons/ico-arrow.png"></image>
+  </view>
+
+  <view class="items card">
+    <view class="shop-row">
+      <text class="shop-name">云选自营</text>
+      <text class="shop-tag">官方直营 · 品质保障</text>
+    </view>
+    <view class="order-item" wx:for="{{items}}" wx:key="skuId">
+      <image class="oi-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="oi-info">
+        <view class="oi-name">{{item.name}}</view>
+        <view class="oi-sku">{{item.skuName}}</view>
+      </view>
+      <view class="oi-right">
+        <view class="price"><text class="rmb">¥</text>{{item.priceText}}</view>
+        <text class="oi-qty">x{{item.quantity}}</text>
+      </view>
+    </view>
+    <view class="remark-row">
+      <text class="remark-label">备注</text>
+      <input
+        class="remark-input"
+        placeholder="选填，请先和商家协商一致"
+        placeholder-class="remark-ph"
+        value="{{remark}}"
+        bindinput="onRemark"
+      />
+    </view>
+  </view>
+
+  <view class="summary card">
+    <view class="sum-row">
+      <text>商品金额</text>
+      <text>¥{{goodsTotalText}}</text>
+    </view>
+    <view class="sum-row">
+      <text>运费</text>
+      <text class="{{freightFree ? 'free' : ''}}">{{freightFree ? '免运费' : '¥' + freightText}}</text>
+    </view>
+    <view class="sum-row total">
+      <text>应付金额</text>
+      <view class="price"><text class="rmb">¥</text>{{totalText}}</view>
+    </view>
+  </view>
+
+  <view class="submit-space"></view>
+
+  <view class="submit-bar">
+    <view class="submit-left">
+      <text>共 {{count}} 件，合计</text>
+      <view class="price"><text class="rmb">¥</text>{{totalText}}</view>
+    </view>
+    <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submit">提交订单</view>
+  </view>
+</view>

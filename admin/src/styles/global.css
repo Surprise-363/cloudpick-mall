@@ -1,0 +1,121 @@
+:root {
+  --el-color-primary: #6d5cff;
+  --el-color-primary-light-3: #9b8fff;
+  --el-color-primary-light-5: #b9b1ff;
+  --el-color-primary-light-7: #d8d3ff;
+  --el-color-primary-light-8: #e7e3ff;
+  --el-color-primary-light-9: #f4f2ff;
+  --el-color-primary-dark-2: #5b49f0;
+  --el-border-radius-base: 10px;
+  --brand: #6d5cff;
+  --text-main: #232838;
+  --text-sub: #8b90a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  color: var(--text-main);
+  background: #f5f6fa;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card-panel {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(35, 40, 56, 0.06);
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.page-head h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+.page-head p {
+  margin: 6px 0 0;
+  color: var(--text-sub);
+  font-size: 13px;
+}
+
+.el-button {
+  font-weight: 500;
+}
+
+.el-table {
+  --el-table-header-bg-color: #fafafd;
+  --el-table-header-text-color: #6a7080;
+  --el-table-border-color: #f0f1f6;
+  font-size: 13px;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+}
+
+.el-dialog {
+  border-radius: 16px;
+}
+
+.el-drawer {
+  border-radius: 16px 0 0 16px;
+}
+
+.pagination-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 18px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #f2f3f7;
+}
+
+.toolbar .spacer {
+  flex: 1;
+}
+
+.thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #f1f2f6;
+  display: block;
+}
+
+.avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8f7bff, #6d5cff);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}

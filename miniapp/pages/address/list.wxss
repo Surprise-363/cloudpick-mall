@@ -1,0 +1,89 @@
+.addr-page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 0;
+}
+
+.addr-card {
+  padding: 28rpx 26rpx 18rpx;
+  margin-bottom: 20rpx;
+}
+
+.addr-line {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.addr-name {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.addr-phone {
+  font-size: 26rpx;
+  color: #6b707b;
+}
+
+.addr-default {
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  background: #fff1ec;
+  color: #ff5a3c;
+  font-size: 18rpx;
+}
+
+.addr-detail {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: #6b707b;
+  line-height: 1.55;
+}
+
+.addr-ops {
+  display: flex;
+  justify-content: flex-end;
+  gap: 34rpx;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f7f8fa;
+}
+
+.op {
+  font-size: 22rpx;
+  color: #8a8f99;
+}
+
+.op.edit {
+  color: #3f6fe0;
+}
+
+.op.danger {
+  color: #ff5a3c;
+}
+
+.bottom-space {
+  height: calc(150rpx + env(safe-area-inset-bottom));
+}
+
+.add-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 -10rpx 30rpx rgba(31, 36, 48, 0.06);
+}
+
+.add-btn {
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff8a4c, #ff4d3a);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 12rpx 26rpx rgba(255, 90, 60, 0.28);
+}

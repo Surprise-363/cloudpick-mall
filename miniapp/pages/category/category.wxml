@@ -1,0 +1,38 @@
+<view class="cat-page">
+  <view class="cat-left">
+    <scroll-view scroll-y class="left-scroll">
+      <view class="left-item {{selectedId === 0 ? 'on' : ''}}" bindtap="pick" data-id="0">全部</view>
+      <view
+        class="left-item {{selectedId === item.id ? 'on' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="id"
+        bindtap="pick"
+        data-id="{{item.id}}"
+      >{{item.name}}</view>
+      <view class="left-fill"></view>
+    </scroll-view>
+  </view>
+
+  <view class="cat-right">
+    <scroll-view scroll-y class="right-scroll" bindscrolltolower="loadMore" lower-threshold="100">
+      <view class="right-title">{{selectedId === 0 ? '全部商品' : '精选好物'}}</view>
+      <view class="prod card" wx:for="{{products}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <image class="prod-img" src="{{item.img}}" mode="aspectFill"></image>
+        <view class="prod-info">
+          <view class="prod-name">{{item.name}}</view>
+          <view class="prod-sub">{{item.subtitle}}</view>
+          <view class="prod-foot">
+            <view class="price"><text class="rmb">¥</text>{{item.priceText}}</view>
+            <text class="prod-sales">已售 {{item.salesText}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="list-end" wx:if="{{!hasMore && products.length}}">— 已经到底啦 —</view>
+      <view class="list-end" wx:if="{{loading}}">加载中…</view>
+      <view class="empty" wx:if="{{!loading && !products.length}}">
+        <view class="empty-ico"><image src="/assets/icons/ico-box.png"></image></view>
+        <text>该分类下暂无商品</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

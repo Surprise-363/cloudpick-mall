@@ -1,0 +1,16 @@
+<view class="tabbar">
+  <view
+    class="tab {{selected === index ? 'on' : ''}}"
+    wx:for="{{list}}"
+    wx:key="path"
+    data-path="{{item.path}}"
+    data-index="{{index}}"
+    bindtap="switchTab"
+  >
+    <view class="icon-wrap">
+      <image class="tab-icon" src="{{selected === index ? item.active : item.icon}}" />
+      <text class="tab-dot" wx:if="{{item.key === 'cart' && cartCount > 0}}">{{cartCount > 99 ? '99+' : cartCount}}</text>
+    </view>
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

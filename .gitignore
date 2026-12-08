@@ -1,0 +1,35 @@
+# Java / Maven
+server/target/
+*.class
+*.jar
+
+# Node
+node_modules/
+admin/dist/
+scripts/node_modules/
+
+# runtime logs
+*.log
+server/run.log
+admin/dev.log
+
+# local config with credentials
+db-config.cmd
+
+# WeChat DevTools local settings
+miniapp/project.private.config.json
+
+# generated assets & screenshots
+assets_gen/
+scripts/screenshots/
+scripts/__pycache__/
+__pycache__/
+
+# uploaded images at runtime
+server/storage/images/upload/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

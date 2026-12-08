@@ -1,0 +1,64 @@
+<view class="cart page-with-tabbar">
+  <view class="cart-head" wx:if="{{items.length}}">
+    <view class="cart-title">购物车</view>
+    <view class="cart-sub">共 {{items.length}} 款好物等你带走</view>
+  </view>
+
+  <view class="list" wx:if="{{items.length}}">
+    <view
+      class="cart-item card {{item.available ? '' : 'invalid'}}"
+      wx:for="{{items}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.productId}}"
+    >
+      <view
+        class="check {{item.selected ? 'on' : ''}}"
+        catchtap="toggle"
+        data-id="{{item.id}}"
+        data-sel="{{item.selected}}"
+      ></view>
+      <image class="item-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="item-info">
+        <text class="item-del" catchtap="remove" data-id="{{item.id}}">删除</text>
+        <view class="item-name">{{item.name}}</view>
+        <view class="item-sku">{{item.skuName}}<text class="invalid-tag" wx:if="{{!item.available}}">已失效</text></view>
+        <view class="item-foot">
+          <view class="price"><text class="rmb">¥</text>{{item.priceText}}</view>
+          <view class="stepper" catchtap="noop">
+            <view class="step-btn" catchtap="dec" data-id="{{item.id}}" data-qty="{{item.quantity}}">−</view>
+            <view class="step-num">{{item.quantity}}</view>
+            <view
+              class="step-btn"
+              catchtap="inc"
+              data-id="{{item.id}}"
+              data-qty="{{item.quantity}}"
+              data-stock="{{item.stock}}"
+            >+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !items.length}}">
+    <view class="empty-ico"><image src="/assets/icons/tab-cart.png"></image></view>
+    <text>购物车还是空的，去挑点好物吧</text>
+    <view class="empty-btn" bindtap="goHome">去逛逛</view>
+  </view>
+
+  <view class="settle-bar" wx:if="{{items.length}}">
+    <view class="settle-all" bindtap="toggleAll">
+      <view class="check {{allSelected ? 'on' : ''}}"></view>
+      <text>全选</text>
+    </view>
+    <view class="settle-total">
+      <text class="lab">合计</text>
+      <view class="price"><text class="rmb">¥</text>{{totalText}}</view>
+      <text class="freight">免运费</text>
+    </view>
+    <view class="settle-btn {{selectedCount ? '' : 'disabled'}}" bindtap="checkout">
+      去结算({{selectedCount}})
+    </view>
+  </view>
+</view>

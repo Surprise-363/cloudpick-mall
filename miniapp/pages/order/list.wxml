@@ -1,0 +1,56 @@
+<view class="orders">
+  <view class="tabs">
+    <view
+      class="tab {{active === index ? 'on' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="label"
+      bindtap="switchTab"
+      data-index="{{index}}"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="list">
+    <view class="order card" wx:for="{{list}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="order-head">
+        <text class="order-no">{{item.orderNo}}</text>
+        <text class="order-status {{item.statusCls}}">{{item.statusText}}</text>
+      </view>
+
+      <view class="order-items">
+        <view class="oi" wx:for="{{item.items}}" wx:for-item="goods" wx:key="id">
+          <image class="oi-img" src="{{goods.img}}" mode="aspectFill"></image>
+          <view class="oi-info">
+            <view class="oi-name">{{goods.productName}}</view>
+            <view class="oi-sku">{{goods.skuName}}</view>
+          </view>
+          <view class="oi-right">
+            <view class="oi-price">¥{{goods.priceText}}</view>
+            <text class="oi-qty">x{{goods.quantity}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="order-foot">
+        <text class="order-count">共 {{item.count}} 件 · {{item.createdText}}</text>
+        <text class="order-total">实付 <text class="price">¥{{item.payText}}</text></text>
+      </view>
+
+      <view class="order-actions" wx:if="{{item.canPay || item.canCancel || item.canConfirm}}">
+        <view class="act ghost" wx:if="{{item.canCancel}}" catchtap="cancel" data-id="{{item.id}}">取消订单</view>
+        <view
+          class="act primary"
+          wx:if="{{item.canPay}}"
+          catchtap="pay"
+          data-id="{{item.id}}"
+          data-amount="{{item.payText}}"
+        >去支付</view>
+        <view class="act primary" wx:if="{{item.canConfirm}}" catchtap="confirm" data-id="{{item.id}}">确认收货</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!loading && !list.length}}">
+      <view class="empty-ico"><image src="/assets/icons/ico-box.png"></image></view>
+      <text>暂无相关订单</text>
+    </view>
+  </view>
+</view>

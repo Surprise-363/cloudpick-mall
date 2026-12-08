@@ -1,0 +1,96 @@
+.edit-page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 0;
+}
+
+.form {
+  padding: 6rpx 26rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #f7f8fa;
+  min-height: 104rpx;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row.align-top {
+  align-items: flex-start;
+}
+
+.label {
+  width: 160rpx;
+  font-size: 27rpx;
+  color: #4a4f5a;
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  font-size: 27rpx;
+}
+
+.picker {
+  font-size: 27rpx;
+  color: #1f2430;
+}
+
+.textarea {
+  flex: 1;
+  font-size: 27rpx;
+  line-height: 1.6;
+  min-height: 90rpx;
+  width: auto;
+}
+
+.ph {
+  color: #b4b9c2;
+  font-size: 26rpx;
+}
+
+.save-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 20rpx;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 -10rpx 30rpx rgba(31, 36, 48, 0.06);
+}
+
+.delete {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  background: #fff1ec;
+  color: #ff5a3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 29rpx;
+}
+
+.save {
+  flex: 2;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff8a4c, #ff4d3a);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 12rpx 26rpx rgba(255, 90, 60, 0.28);
+}
+
+.save-bar.single .save {
+  flex: 1;
+}

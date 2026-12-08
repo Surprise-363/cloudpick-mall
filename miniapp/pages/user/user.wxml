@@ -1,0 +1,70 @@
+<view class="me page-with-tabbar">
+  <view class="me-hero">
+    <view class="me-avatar">{{initial}}</view>
+    <view class="me-info">
+      <view class="me-name">{{user.nickname || '云选用户'}}</view>
+      <view class="me-tag">云选会员 · 品质生活</view>
+    </view>
+    <view class="me-badge">CLOUD PICK</view>
+  </view>
+
+  <view class="order-card card">
+    <view class="card-head">
+      <text class="card-title">我的订单</text>
+      <view class="card-more" bindtap="allOrders">
+        <text>全部订单</text>
+        <image src="/assets/icons/ico-arrow.png"></image>
+      </view>
+    </view>
+    <view class="order-status">
+      <view class="status-item" bindtap="orders" data-status="0">
+        <view class="status-ico i0">
+          <image src="/assets/icons/ico-wallet.png"></image>
+          <text class="status-badge" wx:if="{{stats.pendingPay}}">{{stats.pendingPay}}</text>
+        </view>
+        <text class="status-text">待付款</text>
+      </view>
+      <view class="status-item" bindtap="orders" data-status="1">
+        <view class="status-ico i1">
+          <image src="/assets/icons/ico-box.png"></image>
+          <text class="status-badge" wx:if="{{stats.pendingShip}}">{{stats.pendingShip}}</text>
+        </view>
+        <text class="status-text">待发货</text>
+      </view>
+      <view class="status-item" bindtap="orders" data-status="2">
+        <view class="status-ico i2">
+          <image src="/assets/icons/ico-truck.png"></image>
+          <text class="status-badge" wx:if="{{stats.pendingReceive}}">{{stats.pendingReceive}}</text>
+        </view>
+        <text class="status-text">待收货</text>
+      </view>
+      <view class="status-item" bindtap="orders" data-status="3">
+        <view class="status-ico i3">
+          <image src="/assets/icons/ico-check.png"></image>
+        </view>
+        <text class="status-text">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu card">
+    <view class="menu-item" bindtap="goAddress">
+      <view class="menu-ico m0"><image src="/assets/icons/ico-pin.png"></image></view>
+      <text class="menu-text">收货地址</text>
+      <image class="menu-arrow" src="/assets/icons/ico-arrow.png"></image>
+    </view>
+    <view class="menu-item" bindtap="service">
+      <view class="menu-ico m1"><image src="/assets/icons/ico-headset.png"></image></view>
+      <text class="menu-text">联系客服</text>
+      <image class="menu-arrow" src="/assets/icons/ico-arrow.png"></image>
+    </view>
+    <view class="menu-item" bindtap="about">
+      <view class="menu-ico m2"><image src="/assets/icons/ico-info.png"></image></view>
+      <text class="menu-text">关于云选</text>
+      <image class="menu-arrow" src="/assets/icons/ico-arrow.png"></image>
+    </view>
+  </view>
+
+  <view class="logout" bindtap="logout">退出登录</view>
+  <view class="version">云选商城 · v1.0.0</view>
+</view>

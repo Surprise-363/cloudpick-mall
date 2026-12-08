@@ -1,0 +1,42 @@
+<view class="search-page">
+  <view class="search-bar">
+    <view class="search-box">
+      <image class="search-icon" src="/assets/icons/ico-search.png"></image>
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="搜索你想要的好物"
+        placeholder-class="ph"
+        confirm-type="search"
+        focus="{{!keyword}}"
+        bindinput="onInput"
+        bindconfirm="search"
+      />
+      <text class="search-clear" wx:if="{{keyword}}" catchtap="clear">×</text>
+    </view>
+    <view class="search-btn" bindtap="search">搜索</view>
+  </view>
+
+  <view class="result-hint" wx:if="{{searched && products.length}}">
+    为你找到 {{products.length}} 件相关好物
+  </view>
+
+  <view class="goods-grid">
+    <view class="goods card" wx:for="{{products}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <image class="goods-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="goods-body">
+        <view class="goods-name">{{item.name}}</view>
+        <view class="goods-foot">
+          <view class="price"><text class="rmb">¥</text>{{item.priceText}}</view>
+          <text class="goods-sales">已售 {{item.salesText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="list-end" wx:if="{{loading}}">加载中…</view>
+  <view class="empty" wx:if="{{searched && !loading && !products.length}}">
+    <view class="empty-ico"><image src="/assets/icons/ico-box.png"></image></view>
+    <text>没有找到相关商品，换个关键词试试</text>
+  </view>
+</view>
